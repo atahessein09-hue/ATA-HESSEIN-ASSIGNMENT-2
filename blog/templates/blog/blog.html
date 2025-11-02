@@ -1,0 +1,15 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}Blog - Home{% endblock %}
+
+{% block content %}
+<div class="blog-content">
+    <div class="blog-image">
+        <img src="{% static blog_image %}" alt="Blog Image">
+    </div>
+    <article class="blog-text">
+        <p>{{ blog }}</p>
+    </article>
+</div>
+{% endblock %}

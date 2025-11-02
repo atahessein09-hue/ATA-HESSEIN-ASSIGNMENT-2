@@ -1,0 +1,38 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}All Blog Posts and Images{% endblock %}
+
+{% block content %}
+<div class="all-content">
+    <h1>My Blog Collection</h1>
+    
+    <section class="blogs-section">
+        <h2>Featured Blog Posts</h2>
+        {% for blog in blogs %}
+        <article class="blog-entry">
+            <div class="blog-content">
+                <p class="blog-text">{{ blog }}</p>
+                <div class="blog-info">
+                    <span class="blog-number">Post #{{ forloop.counter }}</span>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+
+    <section class="images-section">
+        <h2>Featured Images</h2>
+        <div class="image-grid">
+            {% for image in images %}
+            <div class="image-item">
+                <figure>
+                    <img src="{% static image %}" alt="Blog Image {{ forloop.counter }}">
+                    <figcaption>Image #{{ forloop.counter }}</figcaption>
+                </figure>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
